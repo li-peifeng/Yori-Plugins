@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish standalone NGi provider files and regenerate the searchable catalog."""
+"""Publish standalone Yori provider files and regenerate the searchable catalog."""
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -22,9 +22,13 @@ def load_plugin(filename, data):
         raise ValueError("需要不超过 256 KiB 的 JSON 或 JS 插件文件")
     text = data.decode("utf-8").strip()
     if suffix == ".js":
-        header, end, script = text.removeprefix("/* NGi-provider").partition("*/")
-        if not text.startswith("/* NGi-provider") or not end or not script.strip():
-            raise ValueError("JS 插件缺少 NGi-provider 元数据或脚本")
+        # Keep published files byte-for-byte identical, including the legacy header.
+        marker = next((m for m in ("/* Yori-provider", "/* NGi-provider") if text.startswith(m)), None)
+        if marker is None:
+            raise ValueError("JS 插件缺少 Yori-provider 元数据")
+        header, end, script = text.removeprefix(marker).partition("*/")
+        if not end or not script.strip():
+            raise ValueError("JS 插件缺少 Yori-provider 元数据或脚本")
         text = header
     meta = json.loads(text)
     if not isinstance(meta, dict) or type(meta.get("api_version")) is not int or meta["api_version"] != 1:
