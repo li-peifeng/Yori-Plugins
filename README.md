@@ -6,7 +6,14 @@
 
 [Yori](https://github.com/li-peifeng/Yori) · [使用指南](https://github.com/li-peifeng/Yori/wiki) · [Telegram 交流群 @yorionly](https://t.me/yorionly) · [发布频道 @yori_releases](https://t.me/yori_releases)
 
-在 Yori 的 **数据源管理 → 管理源插件 → GitHub 插件仓库** 按名称或 ID 搜索，点击下载并核对版本后安装。正常重启后端后即可在数据源管理中使用。也可以从 [plugins](plugins/) 下载单个 JSON 或 JS 文件，通过本地导入安装。
+这里提供 **Yori 影片数据源** 的 JSON 规则和 JavaScript 脚本。要从 Emby 菜单提交影片，请在 Emby 安装 [Avdb Magic Tools](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件)。
+
+## 安装和启用
+
+1. 打开 Yori「数据源 → 影片数据源 → 管理源插件」，在「GitHub 插件仓库」按名称或 ID 搜索并下载。也可以从 [plugins](plugins/) 下载单个 JSON 或 JS 文件，用「导入插件」打开。
+2. 核对 ID、版本和支持的影片类型，点击「确认安装」或「确认更新」。正常重启 Yori 后，回到管理页检查「当前运行」的版本和「已加载」状态。
+3. 在来源卡片启用插件，按需填写地址和凭据，再将它加入相应影片类别的优先级并保存。手动任务和监控目录若使用独立配置，也要在各自配置中启用和排序。
+4. 在管理页用「测试搜索」「测试获取」检查已保存的全局配置。详见[源插件安装与回退](https://github.com/li-peifeng/Yori/wiki/源插件使用与规则)和 [JavaScript 完整示例](https://github.com/li-peifeng/Yori/wiki/JavaScript源插件示例)。
 
 ## 发布插件
 
